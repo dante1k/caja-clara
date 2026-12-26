@@ -1,0 +1,10 @@
+{
+  "name": "Caja Clara - Punto de venta",
+  "short_name": "Caja Clara",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1512",
+  "theme_color": "#10201d",
+  "lang": "es",
+  "description": "Punto de venta e inventario local en español."
+}
