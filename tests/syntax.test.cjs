@@ -4,13 +4,14 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const html=fs.readFileSync('index.html','utf8');
 test('el script integrado compila sin errores',()=>{
- const scripts=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
- assert.ok(scripts.length>0,'No se encontró el script principal');
- assert.doesNotThrow(()=>new vm.Script(scripts[scripts.length-1][1]));
+ const start=html.indexOf('<script>')+8;
+ const end=html.indexOf('</script>',start);
+ assert.ok(start>=8&&end>start,'No se encontró el script principal');
+ assert.doesNotThrow(()=>new vm.Script(html.slice(start,end)));
 });
-test('la PWA incluye su manifiesto y service worker',()=>{
- assert.match(html,/manifest\\.webmanifest/);
- assert.match(html,/serviceWorker/);
+test('la PWA incluye manifiesto y service worker',()=>{
+ assert.ok(html.includes('manifest.webmanifest'));
+ assert.ok(html.includes('serviceWorker'));
 });
 test('los flujos comerciales principales están presentes',()=>{
  for(const term of ['makeSale','showLedger','collectPayment','backup','showReceipt'])assert.ok(html.includes(term),term);
